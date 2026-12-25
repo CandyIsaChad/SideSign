@@ -315,7 +315,7 @@ public extension DeveloperPortal {
         let headers: [String: String] = [
             "Content-Type": "text/x-xml-plist",
             "Accept": "text/x-xml-plist",
-            "X-MMe-Client-Info": anisetteData.clientInfo,
+            "X-Mme-Client-Info": anisetteData.clientInfo,
             "User-Agent": resolvedUserAgent,
             "X-Xcode-Version": xcodeVersion ?? "27.0 (27A5218g)",
             "X-Apple-App-Info": h.grandSlam.authApp,
