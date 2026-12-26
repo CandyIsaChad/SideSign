@@ -29,6 +29,7 @@ public extension DeveloperPortal {
 
         let clientDictionary: [String: any Sendable] = [
             "bootstrap": "true",
+            "capp": "Xcode",
             "icscrec": "true",
             "loc": anisetteData.locale,
             "pbe": "false",
@@ -319,6 +320,8 @@ public extension DeveloperPortal {
             "User-Agent": resolvedUserAgent,
             "X-Xcode-Version": xcodeVersion ?? "27.0 (27A5218g)",
             "X-Apple-App-Info": h.grandSlam.authApp,
+            "X-Apple-Client-App-Name": "Xcode",
+            "X-Apple-I-Client-Bundle-Id": "com.apple.dt.Xcode",
             "Connection": "close"
         ]
         headers.forEach { request.setValue($1, forHTTPHeaderField: $0) }
@@ -903,12 +906,14 @@ public extension DeveloperPortal {
             "Content-Type": "application/x-plist",
             "User-Agent": h.developerServices.userAgent,
             "X-Apple-App-Info": h.grandSlam.authApp,
+            "X-Apple-Client-App-Name": "Xcode",
+            "X-Apple-I-Client-Bundle-Id": "com.apple.dt.Xcode",
             "X-Xcode-Version": context.xcodeVersion,
             "X-Apple-Identity-Token": encodedIdentityToken,
             "X-Apple-I-MD": a.oneTimePassword,
             "X-Apple-I-MD-M": a.machineID,
             "X-Mme-Device-Id": a.deviceID,
-            "X-MMe-Client-Info": a.clientInfo,
+            "X-Mme-Client-Info": a.clientInfo,
             "X-Apple-I-MD-LU": a.localUserID,
             "X-Apple-I-MD-RINFO": a.routingInfo,
             "X-Apple-I-SRL-NO": a.serialNumber,
