@@ -1,3 +1,19 @@
+## Patched Fork — Dec 2026 GrandSlam `-20970` & Anisette V3 Fixes
+
+This fork of `SideStore/SideSign` is used by [`CandyIsaChad/SideStore`](https://github.com/CandyIsaChad/SideStore) and [`CandyIsaChad/LiveContainer`](https://github.com/CandyIsaChad/LiveContainer) to fix December 2026 Apple GrandSlam and Anisette V3 authentication failures:
+
+### What this fork fixes
+- **Fixes `-20970` on `init` (`Sources/DeveloperPortal/Authentication.swift`):** sends `"capp": "Xcode"` in `cpd`, plus `X-Apple-Client-App-Name: Xcode` and `X-Apple-I-Client-Bundle-Id: com.apple.dt.Xcode` on both `sendAuthenticationRequest` and `makeTwoFactorAuthRequest` (Apple began rejecting GSA `init` requests without a client app name on Dec 25, 2026, before checking credentials).
+- **Aligns GrandSlam `cpd` & headers with `nab138/isideload` (`Authentication.swift`, `Constants.swift`):** sends minimal string-typed `cpd` fields (`bootstrap`, `capp`, `icscrec`, `loc`, `pbe`, `prkgen`, `svct`, `X-Mme-Device-Id`, `X-Apple-I-MD`, `X-Apple-I-MD-M`), `Accept: text/x-xml-plist`, `X-Xcode-Version: 27.0 (27A5218g)` (threaded through `authenticate`/`fetchAuthToken`), `X-Apple-App-Info`, title-cased `X-Mme-Client-Info`, and updated default `clientInfo` (`<MacBookPro17,1> <Mac OS X;27.2.1;26B131> <com.apple.AuthKit/1 (com.apple.akd/1.0)>`) / `userAgent` (`akd/1.0 CFNetwork/3896.200.61 Darwin/27.2.0`).
+- **Fixes Anisette V3 `identifier` encoding (`Sources/Anisette/RemoteAnisetteDataProvider.swift`):** sends Base64-encoded `identifier` instead of hex on both `/v3/provisioning_session` and `/v3/get_headers` (`SideStore#1778`).
+- **Forwards custom `userAgent` (`Sources/Anisette/AnisetteDataManager.swift`):** passes `headers?.userAgent` into `AnisetteClient` instead of always using the default constant.
+- **Uses patched `AnisetteKit` (`Package.swift`, `Package.resolved`):** points to [`CandyIsaChad/AnisetteKit`](https://github.com/CandyIsaChad/AnisetteKit).
+
+### Related upstream references
+[SideStore#1778](https://github.com/SideStore/SideStore/issues/1778) · [AltSign#68](https://github.com/rileytestut/AltSign/pull/68) · [Cartouche#603](https://github.com/cartouche-app/Cartouche/issues/603) · [SideInstaller v2.7.1](https://github.com/FrizzleM/SideInstaller/releases/tag/v2.7.1) · [Sank6#36](https://github.com/Sank6/iCloud-Keychain-for-Linux/issues/36)
+
+---
+
 # SideSign
 
 A Swift library for resigning iOS apps, provisioning developer certificates, and communicating with Apple Developer APIs.
